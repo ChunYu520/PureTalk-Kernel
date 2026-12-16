@@ -1,0 +1,82 @@
+{
+  "name": "ohdsh-api-facade",
+  "version": "0.2.9-puretalk.1",
+  "description": "Open-source plugin for DeepSeek Harness: an authenticated, fail-closed in-host facade that serves the harness session surface to remote clients over a frozen wire contract.",
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/litestartup-com/ohdsh-api-facade.git"
+  },
+  "bugs": {
+    "url": "https://github.com/litestartup-com/ohdsh-api-facade/issues"
+  },
+  "homepage": "https://github.com/litestartup-com/ohdsh-api-facade#readme",
+  "author": "ohdsh-api-facade contributors",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/*.js",
+    "lib/types/**/*.d.ts",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh.md",
+    "LICENSE",
+    "openapi.yaml"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "watch": "tsc -p tsconfig.json --watch",
+    "prepack": "tsc -p tsconfig.json",
+    "test": "node --test test/answerer.test.mjs test/events.test.mjs test/http.test.mjs test/proxy.test.mjs test/sandbox-mode.test.mjs test/streams.test.mjs test/demos-chat-bridge.test.mjs test/demos-http-util.test.mjs",
+    "proxy-host": "node scripts/proxy-host.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh-sandbox-policy": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-session": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-settings": "0.3.0-rc.2",
+    "@deepseek-ai/schemastery": "^3.18.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.5.12",
+    "@deepseek-ai/cordis": "^4.0.2",
+    "@deepseek-ai/dsh-host-webserver": "^0.1.2-rc.1",
+    "@deepseek-ai/dsh-sandbox-policy": "^0.1.2-rc.1",
+    "@deepseek-ai/dsh-session": "^0.1.2-rc.1",
+    "@deepseek-ai/dsh-settings": "^0.1.2-rc.1",
+    "@deepseek-ai/dsh-user-approval": "^0.1.2-rc.1",
+    "@deepseek-ai/dsh-user-questions": "^0.1.2-rc.1",
+    "@deepseek-ai/schemastery": "^3.18.1",
+    "@deepseek-ai/dsh-api-gateway": "^0.1.2-rc.1"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "plugin",
+    "api",
+    "proxy",
+    "apiproxy",
+    "loopback"
+  ]
+}

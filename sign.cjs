@@ -1,0 +1,17 @@
+const fs = require('node:fs');
+const crypto = require('node:crypto');
+const assert = require('node:assert/strict');
+const version = process.env.VERSION;
+assert(/^0\.3\.\d+(-rc\.\d+)?$/.test(version));
+const zip = fs.readFileSync('bundle.zip');
+const digest = crypto.createHash('sha256').update(zip).digest('hex');
+const message = Buffer.from(['PTK1','puretalk-ohos-arm64-v1',version,digest].join('|'));
+const signature = crypto.sign('sha256',message,process.env.PTK_SIGNING_KEY.trim());
+const key = Buffer.from(fs.readFileSync('public.der.b64','utf8').trim(),'base64');
+assert(crypto.verify('sha256',message,{key,format:'der',type:'spki'},signature));
+const header = (message.toString()+'|'+signature.toString('base64')).padEnd(512);
+assert.equal(header.length,512);
+const file = 'PureTalk-'+version+'.ptk';
+fs.writeFileSync(file,header,{flag:'wx'});
+fs.appendFileSync(file,zip);
+console.log('Verified signed ZIP SHA256',digest);

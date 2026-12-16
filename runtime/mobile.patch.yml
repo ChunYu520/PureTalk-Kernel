@@ -1,0 +1,26 @@
+- id: web-runtime
+  config:
+    surfaceContext: false
+    printUrl: true
+    openBrowser: false
+- id: subprocess
+  disabled: true
+- id: sandbox
+  disabled: true
+- id: bash-sandbox
+  disabled: true
+- id: pwsh-sandbox
+  disabled: true
+- id: tool-bash
+  disabled: true
+- id: tool-pwsh
+  disabled: true
+- insert:
+    - id: puretalk-api-facade
+      name: __PURETALK_FACADE_URL__
+      config:
+        prefix: /puretalk
+        apiKeys: ['__PURETALK_TRANSPORT_KEY__']
+        allowKeyProvision: false
+        allowFullAccess: false
+        exposeErrors: false

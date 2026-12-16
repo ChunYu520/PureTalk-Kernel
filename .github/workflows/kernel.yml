@@ -1,0 +1,72 @@
+name: PureTalk kernel
+on:
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency: kernel-release
+jobs:
+  discover:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.lookup.outputs.version }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - id: lookup
+        run: python kernel.py discover
+        env:
+          GH_TOKEN: ${{ github.token }}
+  build:
+    needs: discover
+    if: needs.discover.outputs.version != ''
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.x'
+      - run: python kernel.py build
+        env:
+          VERSION: ${{ needs.discover.outputs.version }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: kernel
+          path: bundle.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 2
+  publish:
+    needs: [discover, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.discover.outputs.version }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: kernel
+      - run: python -I kernel.py validate
+      - run: node sign.cjs
+        env:
+          PTK_SIGNING_KEY: ${{ secrets.PTK_SIGNING_KEY }}
+      - run: |
+          flags=()
+          if [[ "$VERSION" == *-rc.* ]]; then flags+=(--prerelease); fi
+          gh release create "dsh-v$VERSION" "PureTalk-$VERSION.ptk" --target "$GITHUB_SHA" "${flags[@]}" \
+            --title "PureTalk · DSH $VERSION" --notes "PureTalk HarmonyOS arm64 v1 · 基于 DeepSeek Harness $VERSION 的第三方适配包。已通过桌面模拟服务测试，未做本版本真机验收。安装前请阅读仓库说明。"
+        env:
+          GH_TOKEN: ${{ github.token }}
