@@ -1,5 +1,17 @@
 [
   {
+    "tag_name": "dsh-v0.3.0-rc.4",
+    "draft": false,
+    "prerelease": true,
+    "assets": [
+      {
+        "name": "PureTalk-0.3.0-rc.4.ptk",
+        "size": 85283756,
+        "browser_download_url": "https://github.com/ChunYu520/PureTalk-Kernel/releases/download/dsh-v0.3.0-rc.4/PureTalk-0.3.0-rc.4.ptk"
+      }
+    ]
+  },
+  {
     "tag_name": "dsh-v0.3.0-rc.3",
     "draft": false,
     "prerelease": true,
