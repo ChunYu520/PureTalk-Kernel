@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const crypto = require('node:crypto');
 const assert = require('node:assert/strict');
 const version = process.env.VERSION;
-assert(/^0\.3\.\d+(-rc\.\d+)?$/.test(version));
+assert(/^0\.[34]\.\d+(-rc\.\d+)?$/.test(version));
 const zip = fs.readFileSync('bundle.zip');
 const digest = crypto.createHash('sha256').update(zip).digest('hex');
 const message = Buffer.from(['PTK1','puretalk-ohos-arm64-v1',version,digest].join('|'));
