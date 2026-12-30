@@ -6,7 +6,7 @@ work = Path('.work')
 stage = work / 'stage'
 bundle = Path('bundle.zip')
 pkg = '@deepseek-ai/dsh'
-allowed = r'0\.3\.(0|[1-9]\d{0,4})(-rc\.(0|[1-9]\d{0,4}))?'
+allowed = r'0\.4\.(0|[1-9]\d{0,4})(-rc\.(0|[1-9]\d{0,4}))?'
 roots = ['bootstrap.cjs','transport.cjs','mobile.patch.yml','reply-components.md','compat','node_modules']
 blocked = r'\.(map|exe|dll|pdb|node|so|dylib)$'
 
